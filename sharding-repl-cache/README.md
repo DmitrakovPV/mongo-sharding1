@@ -65,7 +65,7 @@ docker compose exec -T mongos mongosh --port 27017 --quiet --eval "sh.enableShar
 ## Шаг 7. Наполнение БД
 
 ```bash
-docker compose exec -T mongos mongosh --port 27017 --quiet --eval "use('somedb'); var bulk = db.helloDoc.initializeOrderedBulkOp(); for (var i = 0; i < 1000; i++) { bulk.insert({ name: 'test_doc_' + i, value: i }); } bulk.execute();"
+docker compose exec -T mongos mongosh --port 27017 --quiet --eval "use('somedb'); var bulk = db.helloDoc.initializeOrderedBulkOp(); for (var i = 0; i < 1000; i++) { bulk.insert({ age: i, name: 'ly' + i }); } bulk.execute();"
 ```
 
 Ожидаемый результат: `{ ok: 1, nInserted: 1000, ... }`.
