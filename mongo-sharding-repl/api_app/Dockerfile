@@ -3,7 +3,7 @@ WORKDIR /app
 EXPOSE 8080
 COPY requirements.txt ./
 # Устанавливаем зависимости python не пересобирая их
-RUN pip install --no-cache --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir -r requirements.txt -i https://pypi-mirror.gitverse.ru/simple/
 # Копирование кода приложения
 COPY app.py /app/
 ENTRYPOINT ["uvicorn"]
